@@ -1,0 +1,15 @@
+# Build output
+grove
+dist/
+
+# Worktrees (meta — grove manages these in real repos)
+.worktrees/
+.worktrees-archive/
+
+# macOS
+.DS_Store
+
+# Editor
+.idea/
+.vscode/
+*.swp

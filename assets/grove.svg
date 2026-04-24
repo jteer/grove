@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 140" width="200" height="140">
+  <!-- Left tree (small) -->
+  <rect x="28" y="98" width="8" height="22" rx="1" fill="#6B4F3A"/>
+  <polygon points="32,34 14,70 50,70" fill="#2D6A4F"/>
+  <polygon points="32,52 12,86 52,86" fill="#40916C"/>
+
+  <!-- Center tree (tallest) -->
+  <rect x="94" y="96" width="10" height="26" rx="1" fill="#6B4F3A"/>
+  <polygon points="99,12 76,54 122,54" fill="#1B4332"/>
+  <polygon points="99,30 74,72 124,72" fill="#2D6A4F"/>
+  <polygon points="99,50 72,90 126,90" fill="#40916C"/>
+
+  <!-- Right tree (medium) -->
+  <rect x="162" y="98" width="8" height="22" rx="1" fill="#6B4F3A"/>
+  <polygon points="166,40 148,76 184,76" fill="#2D6A4F"/>
+  <polygon points="166,58 146,92 186,92" fill="#40916C"/>
+
+  <!-- Ground line -->
+  <rect x="0" y="120" width="200" height="4" rx="2" fill="#40916C" opacity="0.35"/>
+</svg>
