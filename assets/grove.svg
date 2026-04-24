@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 140" width="200" height="140">
   <!-- Left tree (small) -->
   <rect x="28" y="98" width="8" height="22" rx="1" fill="#6B4F3A"/>
-  <polygon points="32,34 14,70 50,70" fill="#2D6A4F"/>
-  <polygon points="32,52 12,86 52,86" fill="#40916C"/>
+  <polygon points="32,40 14,76 50,76" fill="#2D6A4F"/>
+  <polygon points="32,58 12,92 52,92" fill="#40916C"/>
 
   <!-- Center tree (tallest) -->
   <rect x="94" y="96" width="10" height="26" rx="1" fill="#6B4F3A"/>
