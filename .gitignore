@@ -1,5 +1,5 @@
 # Build output
-grove
+/grove
 dist/
 
 # Worktrees (meta — grove manages these in real repos)
