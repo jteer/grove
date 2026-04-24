@@ -23,10 +23,12 @@ builds:
 archives:
   - id: grove
     name_template: "grove_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
-    format: tar.gz
+    formats:
+      - tar.gz
     format_overrides:
       - goos: windows
-        format: zip
+        formats:
+          - zip
     files:
       - LICENSE
       - README.md
@@ -44,16 +46,16 @@ changelog:
       - Merge pull request
       - Merge branch
 
-brews:
-  - name: grove
-    homepage: https://github.com/jteer/grove
-    description: "Git worktree manager — spin up and tear down isolated branches in one command."
-    license: MIT
-    repository:
-      owner: jteer
-      name: homebrew-tap
-    directory: Formula
-    install: |
-      bin.install "grove"
-    test: |
-      system "#{bin}/grove", "--help"
+# homebrew_taps:
+#   - name: grove
+#     homepage: https://github.com/jteer/grove
+#     description: "Git worktree manager — spin up and tear down isolated branches in one command."
+#     license: MIT
+#     repository:
+#       owner: jteer
+#       name: homebrew-tap
+#     directory: Formula
+#     install: |
+#       bin.install "grove"
+#     test: |
+#       system "#{bin}/grove", "--help"
