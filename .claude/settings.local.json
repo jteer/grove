@@ -6,7 +6,9 @@
       "Bash(git init *)",
       "Bash(git add *)",
       "Bash(git commit -m ' *)",
-      "Bash(git commit -m 'fix: scope gitignore binary entry to repo root *)"
+      "Bash(git commit -m 'fix: scope gitignore binary entry to repo root *)",
+      "Bash(gh repo *)",
+      "Bash(git commit *)"
     ]
   }
 }

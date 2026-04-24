@@ -16,9 +16,10 @@ import (
 )
 
 // New creates a new worktree under .worktrees/, optionally incorporating hint
-// into the branch name. It prints the worktree path to stdout so the shell
-// wrapper can cd into it.
-func New(hint string) error {
+// into the branch name. Pass installDeps=true to run the project's dependency
+// install command after creation. Prints the worktree path to stdout so the
+// shell wrapper can cd into it.
+func New(hint string, installDeps bool) error {
 	repoRoot, err := git.FindRepoRoot()
 	if err != nil {
 		return err
@@ -46,8 +47,10 @@ func New(hint string) error {
 		ui.Warnf("include files: %v", err)
 	}
 
-	if err := runDepsSetup(wtPath); err != nil {
-		ui.Warnf("deps setup: %v", err)
+	if installDeps {
+		if err := runDepsSetup(wtPath); err != nil {
+			ui.Warnf("deps setup: %v", err)
+		}
 	}
 
 	fmt.Fprintln(os.Stderr)

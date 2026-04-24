@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"os"
+	"strings"
 
 	"github.com/jteer/grove/internal/ui"
 	"github.com/jteer/grove/internal/worktree"
@@ -18,11 +19,8 @@ func main() {
 	var err error
 	switch args[0] {
 	case "new", "n":
-		hint := ""
-		if len(args) > 1 {
-			hint = args[1]
-		}
-		err = worktree.New(hint)
+		hint, installDeps := parseNewArgs(args[1:])
+		err = worktree.New(hint, installDeps)
 	case "done", "rm", "remove":
 		err = worktree.Done(false)
 	case "archive", "arc":
@@ -43,6 +41,24 @@ func main() {
 		ui.Errorf("%v", err)
 		os.Exit(1)
 	}
+}
+
+// parseNewArgs splits the sub-args for "grove new" into a hint string and a
+// --deps/-d flag. All other flags are ignored with a warning.
+func parseNewArgs(args []string) (hint string, installDeps bool) {
+	for _, a := range args {
+		switch a {
+		case "--deps", "-d":
+			installDeps = true
+		default:
+			if strings.HasPrefix(a, "-") {
+				fmt.Fprintf(os.Stderr, "unknown flag: %s\n", a)
+			} else if hint == "" {
+				hint = a
+			}
+		}
+	}
+	return
 }
 
 func printShellInit() {
@@ -75,8 +91,11 @@ func printUsage() {
 	fmt.Fprint(os.Stderr, ui.Bold+`grove — git worktree manager`+ui.Reset+`
 
 `+ui.Cyan+`Commands:`+ui.Reset+`
-  new [hint]    Create a new worktree with an auto-generated branch.
+  new [hint] [--deps|-d]
+                Create a new worktree with an auto-generated branch.
                 Optional hint becomes part of the branch name.
+                --deps/-d  Run dependency install after creation
+                           (npm ci / go mod download / cargo fetch / etc.)
                 Prints the worktree path to stdout (use shell wrappers below).
 
   done          Remove the current worktree and print the repo root.
@@ -118,6 +137,7 @@ func printUsage() {
 
 `+ui.Cyan+`Example session:`+ui.Reset+`
   $ groven auth-refactor       # new worktree, cd in
+  $ groven -d auth-refactor    # same + run dep install
   $ groven                     # another terminal — new worktree, cd in
   $ grove list                 # see all worktrees
   $ groved                     # done — remove + cd back

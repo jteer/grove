@@ -138,7 +138,12 @@ Both directories are added to `.gitignore` automatically on first `grove new`.
 
 ## Dependency setup
 
-After creating a worktree, grove runs the appropriate install command automatically:
+Pass `--deps` (or `-d`) to `grove new` to run the appropriate install command after creating a worktree:
+
+```sh
+groven -d auth-refactor
+grove new --deps auth-refactor
+```
 
 | Detected file | Command run |
 |--------------|-------------|
