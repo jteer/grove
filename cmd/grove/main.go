@@ -68,9 +68,9 @@ func printShellInit() {
 #        grovea          — archive current worktree and cd back to repo root
 
 groven() {
-  local path
-  path=$(grove new "$@") || return 1
-  cd "$path" || return 1
+  local wt_path
+  wt_path=$(grove new "$@") || return 1
+  cd "$wt_path" || return 1
 }
 
 groved() {
